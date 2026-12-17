@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>軟體安裝｜聽語系各科讀書筆記</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', 'Noto Serif TC', sans-serif;
+      background-color: white;
+      color: black;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 頂部列：與首頁 top-nav 相同的白底灰字圓角按鈕 */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 20px;
+    }
+
+    .pill {
+      display: inline-block;
+      background-color: white;
+      color: gray;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-size: 1rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+    }
+
+    .pill:hover,
+    .pill:active {
+      background-color: black;
+      color: white;
+      border-color: black;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 20px 60px;
+    }
+
+    .title {
+      text-align: center;
+      margin: 10px 0 36px;
+    }
+
+    .title h1 {
+      font-family: 'Noto Serif TC', serif;
+      font-weight: 700;
+      font-size: 2rem;
+      margin: 0 0 8px;
+    }
+
+    .title p {
+      color: #666;
+      margin: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    /* 卡片：沿用側邊選單的米色底與 20px 圓角 */
+    .card {
+      background-color: #faf3e0;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card.highlight {
+      outline: 2px solid black;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .card-head img {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+    }
+
+    .card-head h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.35rem;
+      margin: 0;
+    }
+
+    .card-head small {
+      color: #666;
+      display: block;
+    }
+
+    .download {
+      display: block;
+      text-align: center;
+      background-color: white;
+      color: black;
+      border: none;
+      border-radius: 20px;
+      padding: 12px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .download:hover,
+    .download:active {
+      background-color: black;
+      color: white;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 1.3em;
+      color: #333;
+      line-height: 1.7;
+      font-size: 0.95rem;
+    }
+
+    .note {
+      margin-top: 28px;
+      background-color: #f5f5f5;
+      border-radius: 20px;
+      padding: 18px 22px;
+      color: #555;
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .note ul { margin: 6px 0 0; padding-left: 1.3em; }
+
+    /* 底部：與首頁 info-footer 相同的黑底 */
+    .info-footer {
+      background-color: black;
+      color: #888;
+      text-align: center;
+      padding: 30px 0;
+      font-size: 0.9rem;
+    }
+
+    .info-footer a {
+      color: #888;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .info-footer a:hover { color: white; }
+
+    @media (max-width: 600px) {
+      .title h1 { font-size: 1.6rem; }
+      .card { padding: 22px 18px; }
+    }
+
+    /* ===== 特效 ===== */
+    /* 背景緩慢漂浮的光暈 */
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      z-index: -1;
+      animation: drift 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .blob.b1 { width: 380px; height: 380px; background: #faf3e0; top: -80px; left: -60px; }
+    .blob.b2 { width: 320px; height: 320px; background: #e8e8e8; bottom: 40px; right: -80px; animation-duration: 22s; }
+    .blob.b3 { width: 240px; height: 240px; background: #f3e6c4; top: 40%; left: 55%; animation-duration: 26s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(60px, 40px) scale(1.15); }
+    }
+
+    /* 標題逐字浮現 + 底線劃出 */
+    .title h1 span {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: rise 0.6s cubic-bezier(.2, .8, .2, 1) forwards;
+    }
+    .title h1::after {
+      content: '';
+      display: block;
+      height: 3px;
+      width: 0;
+      margin: 10px auto 0;
+      background: black;
+      border-radius: 2px;
+      animation: line 0.8s 0.6s ease forwards;
+    }
+    @keyframes line { to { width: 80px; } }
+    .title p { opacity: 0; animation: rise 0.6s 0.5s ease forwards; }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+    /* 卡片依序浮入 */
+    .card { opacity: 0; transform: translateY(30px); animation: rise 0.7s cubic-bezier(.2, .8, .2, 1) forwards; position: relative; overflow: hidden; }
+    .card:nth-child(1) { animation-delay: 0.35s; }
+    .card:nth-child(2) { animation-delay: 0.55s; }
+    .note { opacity: 0; transform: translateY(20px); animation: rise 0.7s 0.8s ease forwards; }
+
+    /* 滑鼠跟隨的聚光燈 */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.75), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+    .card > * { position: relative; }
+
+    /* 圖示輕輕上下浮動 */
+    .card-head img { animation: bob 3.2s ease-in-out infinite; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18); }
+    .card:nth-child(2) .card-head img { animation-delay: 1.6s; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    /* 下載按鈕的流光 + 點擊漣漪 */
+    .download { position: relative; overflow: hidden; }
+    .download::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(0, 0, 0, 0.08), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3.5s ease-in-out infinite;
+    }
+    .download:hover::after { background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent); }
+    @keyframes shine { 0% { left: -60%; } 60%, 100% { left: 130%; } }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.5);
+      transform: scale(0);
+      animation: ripple 0.6s linear;
+      pointer-events: none;
+    }
+    @keyframes ripple { to { transform: scale(4); opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .card, .note, .title p, .title h1 span { opacity: 1 !important; transform: none !important; }
+      .title h1::after { width: 80px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <div class="top-bar">
+    <a class="pill" href="/">← 回首頁</a>
+    <a class="pill" href="/teach">網站使用說明</a>
+  </div>
+
+  <main>
+    <div class="title">
+      <h1 id="pageTitle">軟體安裝</h1>
+      <p>把「聽語筆記」裝到手機主畫面，一點就開，不用再找網址</p>
+    </div>
+
+    <div class="cards">
+      <section class="card" id="androidCard">
+        <div class="card-head">
+          <img src="/static/app/icon.png" alt="聽語筆記圖示">
+          <div>
+            <h2>Android 安卓</h2>
+            <small>APK 安裝檔・Android 7.0 以上</small>
+          </div>
+        </div>
+        <a class="download" href="/download/android">下載 Android 版（APK）</a>
+        <ol class="steps">
+          <li>用手機點上方按鈕下載 APK。</li>
+          <li>下載完點開檔案，若出現「不明來源應用程式」提示，到設定裡允許這個瀏覽器安裝。</li>
+          <li>按「安裝」，完成後主畫面就會出現「聽語筆記」。</li>
+        </ol>
+      </section>
+
+      <section class="card" id="iosCard">
+        <div class="card-head">
+          <img src="/static/app/icon.png" alt="聽語筆記圖示">
+          <div>
+            <h2>iPhone / iPad 蘋果</h2>
+            <small>描述檔（主畫面捷徑）・請用 Safari 開啟</small>
+          </div>
+        </div>
+        <a class="download" href="/download/ios">下載 iPhone 描述檔</a>
+        <ol class="steps">
+          <li>請用 <b>Safari</b> 點上方按鈕，出現提示時選「允許」。</li>
+          <li>打開「設定」，點最上方的「已下載的描述檔」。</li>
+          <li>按右上角「安裝」並輸入手機密碼（顯示「未驗證」是正常的，可放心安裝）。</li>
+          <li>回到主畫面就會看到「聽語筆記」，點開即全螢幕使用。</li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="note">
+      <b>小提醒</b>
+      <ul>
+        <li>App 內容直接連到本網站，網站更新後 App 會自動同步，但需要網路。</li>
+        <li>網站久未使用時會休眠，第一次開啟可能要等 30～60 秒。</li>
+        <li>不想用了：安卓直接解除安裝；iPhone 到「設定 → 一般 → VPN 與裝置管理」移除描述檔。</li>
+      </ul>
+    </div>
+  </main>
+
+  <div class="info-footer">
+    <a href="/">聽語系各科讀書筆記</a>
+  </div>
+
+  <script>
+    // 依裝置把對應的卡片排到前面並加框
+    (function () {
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isAndroid = /Android/.test(ua);
+      var a = document.getElementById('androidCard');
+      var i = document.getElementById('iosCard');
+      if (isIOS) { i.classList.add('highlight'); a.parentNode.insertBefore(i, a); }
+      else if (isAndroid) { a.classList.add('highlight'); }
+    })();
+
+    // 標題逐字浮現
+    (function () {
+      var h = document.getElementById('pageTitle');
+      var t = h.textContent; h.textContent = '';
+      Array.prototype.forEach.call(t, function (ch, n) {
+        var sp = document.createElement('span');
+        sp.textContent = ch;
+        sp.style.animationDelay = (n * 0.08) + 's';
+        h.appendChild(sp);
+      });
+    })();
+
+    // 卡片聚光燈跟隨滑鼠
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    // 下載按鈕點擊漣漪
+    document.querySelectorAll('.download').forEach(function (b) {
+      b.addEventListener('click', function (e) {
+        var r = b.getBoundingClientRect();
+        var d = Math.max(r.width, r.height);
+        var w = document.createElement('span');
+        w.className = 'ripple';
+        w.style.width = w.style.height = d + 'px';
+        w.style.left = (e.clientX - r.left - d / 2) + 'px';
+        w.style.top = (e.clientY - r.top - d / 2) + 'px';
+        b.appendChild(w);
+        setTimeout(function () { w.remove(); }, 650);
+      });
+    });
+  </script>
+</body>
+
+</html>

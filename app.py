@@ -1118,6 +1118,25 @@ def comments():
 def teach():
     return render_template('teach.html')
 
+# 軟體安裝頁：安卓 APK 與 iPhone 描述檔下載
+APP_DOWNLOAD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'static', 'app')
+
+@app.route('/install')
+def install_page():
+    return render_template('install.html')
+
+@app.route('/download/android')
+def download_android():
+    return send_from_directory(APP_DOWNLOAD_DIR, 'slpnotes.apk', as_attachment=True,
+                               download_name='SLP-Notes.apk',
+                               mimetype='application/vnd.android.package-archive')
+
+@app.route('/download/ios')
+def download_ios():
+    # iOS Safari 需要這個 MIME type 才會跳出安裝描述檔
+    return send_from_directory(APP_DOWNLOAD_DIR, 'slpnotes.mobileconfig',
+                               mimetype='application/x-apple-aspen-config')
+
 @app.route('/google7cbf2a4d23dab379.html')
 def google_verify():
     # __file__ 是 app.py 的路徑，dirname 可取得目前專案根目錄
